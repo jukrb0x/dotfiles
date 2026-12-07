@@ -13,6 +13,13 @@ $officialFonts = @(
         Include = @("fonts/ttf/JetBrainsMono-*.ttf")
     },
     @{
+        Name = "OpenMono Nerd"
+        GitHubRepo = "anomalyco/openmono"
+        AssetPattern = "OpenMonoNerd-*.zip"
+        Include = @("OpenMonoNerd-*.ttf")
+        Recurse = $true
+    },
+    @{
         Name = "Monaspace Static"
         GitHubRepo = "githubnext/monaspace"
         AssetPattern = "monaspace-static-*.zip"
