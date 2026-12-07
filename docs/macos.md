@@ -263,6 +263,18 @@ After changing shortcuts in Loop, export them from the same settings page to
 commit the updated export. This file stores keybindings and the trigger key,
 not all Loop preferences.
 
+## Rex Keybindings
+
+Chezmoi manages `~/.config/rex/init.lua`. After applying a change, run
+**Reload Config** from the Rex command palette.
+
+Press `Ctrl+A` for Rex shortcuts. In a pane running tmux or SSH, Rex passes
+`Ctrl+A` to the terminal.
+
+- Press `Ctrl+A`, then `Shift+H/J/K/L` to resize a Rex pane by one step.
+- Press `Ctrl+A`, then `Shift+R` to enter resize mode. Hold
+  `Shift+H/J/K/L` to resize continuously. Press `Esc` to return to typing.
+
 ## Kensington Konnect Trackball Settings
 
 The Kensington Konnect local backup for the SlimBlade Pro trackball is stored
