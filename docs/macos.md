@@ -271,9 +271,11 @@ Chezmoi manages `~/.config/rex/init.lua`. After applying a change, run
 Press `Ctrl+A` for Rex shortcuts. In a pane running tmux or SSH, Rex passes
 `Ctrl+A` to the terminal.
 
-- Press `Ctrl+A`, then `Shift+H/J/K/L` to resize a Rex pane by one step.
-- Press `Ctrl+A`, then `Shift+R` to enter resize mode. Hold
-  `Shift+H/J/K/L` to resize continuously. Press `Esc` to return to typing.
+- Press `Ctrl+A`, then press or hold `Shift+H/J/K/L` to resize a Rex pane.
+  The first press moves the divider and enters resize mode. Press `Esc` to
+  return to typing.
+- To enter resize mode without moving the divider, press `Ctrl+A`, then
+  `Shift+R`.
 
 ## Kensington Konnect Trackball Settings
 

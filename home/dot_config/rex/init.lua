@@ -1,6 +1,7 @@
 local terminal = "com.superlogical.terminal"
 local prefix_mode = "tmux-prefix"
 local resize_mode = "tmux-resize"
+local resize_amount = 2
 
 local function terminal_handles_prefix()
   local process = rex.block.call(terminal, "process")
@@ -23,15 +24,24 @@ rex.action{
   end,
 }
 
+rex.action{
+  name = "tmux_style_resize",
+  title = "Start tmux-style Pane Resize",
+  args = { direction = "string" },
+  run = function(_, args)
+    rex.client.queue("pane.resize", { direction = args.direction, amount = resize_amount })
+    rex.client.queue("client.mode.enter", { name = resize_mode })
+  end,
+}
+
 rex.bind("ctrl+[KeyA]", "tmux_style_prefix")
 rex.bind("ctrl+shift+[KeyA]", "pane.send_key", { key = "ctrl+a" })
 
 for key, direction in pairs({ h = "left", j = "down", k = "up", l = "right" }) do
   rex.bind(prefix_mode .. "/" .. key, "pane.focus", { direction = direction })
   local resize_key = "/shift+" .. key
-  local resize_args = { direction = direction, amount = 2 }
-  rex.bind(prefix_mode .. resize_key, "pane.resize", resize_args)
-  rex.bind(resize_mode .. resize_key, "pane.resize", resize_args)
+  rex.bind(prefix_mode .. resize_key, "tmux_style_resize", { direction = direction })
+  rex.bind(resize_mode .. resize_key, "pane.resize", { direction = direction, amount = resize_amount })
 end
 
 rex.bind(resize_mode .. "/escape", "client.mode.exit")
