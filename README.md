@@ -81,6 +81,8 @@ packages/Brewfile.linux.toolchains
 
 ## Setup Model
 
+[![Shared preferences and platform settings feed one chezmoi apply flow across macOS, Linux, WSL, and Windows. Optional software and Git identity are per-machine choices.](docs/images/setup-layers.svg)](docs/images/setup-layers.svg)
+
 ### 1. Bootstrap
 
 Bootstrap is the smallest dependency chain needed to start chezmoi.
