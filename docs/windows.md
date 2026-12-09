@@ -101,18 +101,9 @@ pwsh ./scripts/update-windows-winget.ps1 --all
 
 ## Optional Machine Setup
 
-These scripts are explicit bootstrap helpers, not automatic required state:
-
-```powershell
-chezmoi cd
-pwsh ./scripts/install-windows-apps.ps1
-pwsh ./scripts/install-windows-fonts.ps1
-pwsh ./scripts/install-windows-scoop.ps1
-pwsh ./scripts/install-windows-toolchains.ps1
-```
-
-Use them when you want the fuller machine setup. They should not duplicate
-packages already owned by `packages/*-required.txt`.
+Use the [optional Windows install commands](../README.md#install-optional-software)
+for apps, fonts, and development tools. See [Scoop](#scoop) for its optional
+package list and installer.
 
 ## User Environment
 
@@ -265,14 +256,9 @@ from an elevated terminal.
 
 ## Fonts
 
-Fonts are optional machine setup, not required dotfiles state:
-
-```powershell
-pwsh ./scripts/install-windows-fonts.ps1
-```
-
-The font script installs current-user fonts for JetBrains Mono, Meslo Nerd Font,
-and Monaspace Nerd Font.
+The [optional Windows font installer](../README.md#install-optional-software)
+installs JetBrains Mono, OpenMono Nerd, Meslo Nerd Font, and the Monaspace
+families for the current user. Restart your terminal or editor to load them.
 
 ## Toolchains
 
@@ -281,13 +267,8 @@ Required editor/compiler dependencies are synchronized by chezmoi:
 - MSYS2 from `packages/windows-winget-required.psd1`
 - MSYS2 UCRT64 GCC from `packages/windows-msys2-required.txt`
 
-Optional language toolchains are installed explicitly:
-
-```powershell
-pwsh ./scripts/install-windows-toolchains.ps1
-```
-
-The optional toolchain script installs language managers/runtimes such as `fnm`,
+The [optional Windows development tools command](../README.md#install-optional-software)
+installs language managers and runtimes such as `fnm`,
 `uv`, `rustup`, Go, and Bun, then runs the LunarVim Windows installer. When Bun
 is installed here, the script sets `BUN_INSTALL=%USERPROFILE%\.bun` and adds
 `%USERPROFILE%\.bun\bin` to the user PATH so global Bun shims do not land under

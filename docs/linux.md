@@ -14,10 +14,22 @@ apps and SDK paths stay on macOS.
 ## Bootstrap
 
 For CentOS-like distributions with `dnf`, including CentOS Stream, RHEL,
-Rocky Linux, AlmaLinux, and Fedora-like hosts, run:
+Rocky Linux, AlmaLinux, and Fedora-like hosts, run the bootstrap from your checkout.
 
 ```shell
 /bin/bash ./bootstrap/centos.sh
+```
+
+On a machine without a checkout, run the published bootstrap.
+
+```shell
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/jukrb0x/dotfiles/main/bootstrap/centos.sh)"
+```
+
+To initialize from a fork or another remote, set `DOTFILES_REPO_URL`.
+
+```shell
+DOTFILES_REPO_URL=https://github.com/you/dotfiles.git /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/jukrb0x/dotfiles/main/bootstrap/centos.sh)"
 ```
 
 The dnf bootstrap installs Linuxbrew prerequisites with:
@@ -84,17 +96,9 @@ Optional Linux toolchains live in:
 - `packages/Brewfile.toolchains`
 - `packages/Brewfile.linux.toolchains`
 
-Install them explicitly:
-
-```shell
-chezmoi cd
-bash ./scripts/install-linux-toolchains.sh
-```
-
-This script also calls `scripts/install-lunarvim.sh`, using the same fork and
-branch as macOS and Windows. Pass `--no-lvim` to install toolchains only.
-LunarVim remains explicit rather than part of routine `chezmoi apply`. See
-[toolchains.md](toolchains.md#lunarvim) for standalone installation.
+Use the [optional Linux development tools command](../README.md#install-optional-software)
+for these packages. See the [LunarVim guide](toolchains.md#lunarvim) for the
+standalone installer and the shared version manifest.
 
 Docker is intentionally not installed through Linuxbrew. On WSL, install Docker
 Engine through apt and systemd with:
@@ -108,16 +112,9 @@ See [wsl.md](wsl.md) for the Docker verification steps.
 
 ## Optional Apps And Fonts
 
-Shared optional Homebrew packages can be installed explicitly:
-
-```shell
-chezmoi cd
-bash ./scripts/install-linux-apps.sh
-```
-
-There is no Linux fonts script yet. Add `scripts/install-linux-fonts.sh` only
-when targeting a full Linux desktop where user-font installation can be handled
-without distro-specific assumptions.
+Use the [optional Linux apps command](../README.md#install-optional-software)
+for shared Homebrew packages. Install fonts on the machine that runs your
+terminal. If Windows Terminal runs your WSL shell, use the Windows font installer.
 
 ## Local Private Config
 

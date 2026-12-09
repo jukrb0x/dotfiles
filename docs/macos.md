@@ -101,40 +101,9 @@ do not add custom macOS package text lists.
 
 ## Optional Setup
 
-Optional setup is explicit and can be run after required state is applied.
-
-Install optional apps:
-
-```shell
-chezmoi cd
-./scripts/install-macos-apps.sh
-```
-
-Install optional fonts:
-
-```shell
-chezmoi cd
-./scripts/install-macos-fonts.sh
-```
-
-Install optional toolchains:
-
-```shell
-chezmoi cd
-./scripts/install-macos-toolchains.sh
-```
-
-The toolchain command also installs LunarVim through
-`scripts/install-lunarvim.sh`. Pass `--no-lvim` to install toolchains only.
-To install LunarVim separately after `chezmoi apply`:
-
-```shell
-chezmoi cd
-bash ./scripts/install-lunarvim.sh
-```
-
-See [toolchains.md](toolchains.md#lunarvim) for the shared source manifest,
-installer behavior, and platform commands.
+After applying the required setup, use the [optional macOS install commands](../README.md#install-optional-software)
+for apps, fonts, or development tools. See the [LunarVim guide](toolchains.md#lunarvim)
+for the standalone installer and the shared version manifest.
 
 These commands use:
 
@@ -162,64 +131,8 @@ These files are intentionally not managed by this repo.
 
 ### Git Identity by Directory
 
-The shared `~/.gitconfig` keeps common settings and includes a local file:
-
-```gitconfig
-[user]
-    useConfigOnly = true
-
-[include]
-    path = ~/.gitconfig.local
-```
-
-Use `~/.gitconfig.local` to load a default personal identity, then override it
-for repositories under work directories:
-
-```gitconfig
-[include]
-    path = ~/.gitconfig.personal
-
-[includeIf "gitdir:~/work/"]
-    path = ~/.gitconfig.work
-
-[includeIf "gitdir:~/dev/work/"]
-    path = ~/.gitconfig.work
-```
-
-Example `~/.gitconfig.personal` (all identities below are fictional):
-
-```gitconfig
-[user]
-    name = Example Developer
-    email = developer@example.com
-```
-
-Example `~/.gitconfig.work`:
-
-```gitconfig
-[user]
-    name = Example Work Account
-    email = developer@company.example
-```
-
-Repositories under `~/work/` and `~/dev/work/`, including nested directories,
-use the work identity. Other repositories use the personal identity.
-Repository-specific settings in `.git/config` can override these values.
-Work-only settings, such as internal Git service LFS options, can also go in
-`.gitconfig.work`; keep actual internal domains and values local.
-
-Inside a repository, check the effective identity and its source:
-
-```shell
-git config --show-origin --get user.name
-git config --show-origin --get user.email
-```
-
-This selects the identity recorded in commits. Remote authentication is still
-handled by SSH keys or a credential manager.
-
-Keep `~/.gitconfig.local`, `~/.gitconfig.personal`, and `~/.gitconfig.work`
-local to each machine. Do not add them to the chezmoi source repository.
+See [Use a work identity by directory](git.md#use-a-work-identity-by-directory)
+for the local include files and how to verify the active identity.
 
 ## External Archives
 
@@ -239,11 +152,8 @@ manageShellExternals = true
 When enabled, Powerlevel10k follows the latest upstream branch archive instead
 of doing a GitHub latest-release lookup during template rendering.
 
-Fonts are not managed as chezmoi externals. Install them explicitly with
-`./scripts/install-macos-fonts.sh`, which uses `packages/Brewfile.fonts`.
-
-`setup.sh` is legacy only. Use `bootstrap/macos.sh`, `chezmoi apply`, and the
-explicit optional setup scripts for current macOS setup.
+Use the [optional macOS font installer](../README.md#install-optional-software)
+for the fonts listed in `packages/Brewfile.fonts` and the pinned OpenMono release.
 
 ## Loop Keybindings
 

@@ -48,9 +48,7 @@
 
 ## Machine-local
 
-- `~/.gitconfig.local`
-- `~/.gitconfig-work`
-- `~/.gitconfig-personal`
+- `~/.gitconfig.local` and the [local identity files it includes](git.md)
 - `~/.zshrc.local.pre`
 - `~/.zshrc.local`
 - `~/.zprofile.local`
