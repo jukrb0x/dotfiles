@@ -18,8 +18,7 @@ def render():
     <rect class="node" x="{x}" y="365" width="184" height="46" rx="4"/>
     <text class="label" x="{center}" y="394" text-anchor="middle">{name}</text>''')
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="539" viewBox="0 0 1060 539" role="img" aria-labelledby="title summary">
-  <title id="title">Cross-platform dotfiles architecture</title>
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="487" viewBox="0 52 1060 487" role="img" aria-label="Cross-platform dotfiles architecture" aria-describedby="summary">
   <desc id="summary">Bootstrap prepares chezmoi. Chezmoi apply renders shared preferences with platform-specific settings and synchronizes required tools on macOS, Linux, WSL, and Windows. Optional software is installed on demand. Git selects a personal or work commit identity through local rules.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
@@ -28,16 +27,13 @@ def render():
   </defs>
   <style>
     text {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #172840; }}
-    .title {{ font-size: 31px; font-weight: 700; }}
     .label {{ font-size: 20px; font-weight: 650; }}
     .detail {{ font-size: 17px; fill: #475d75; }}
     .command {{ font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; font-size: 22px; font-weight: 650; fill: #183f70; }}
     .edge {{ fill: none; stroke: #345a86; stroke-width: 1.75; }}
     .node {{ fill: #fff; stroke: #a0b0c2; }}
   </style>
-  <rect width="1060" height="539" fill="#f7f9fc"/>
-  <text class="title" x="44" y="52">Cross-platform dotfiles</text>
-  <path d="M44 67 H1016" stroke="#c5cfdb"/>
+  <rect y="52" width="1060" height="487" fill="#f7f9fc"/>
   <g id="apply-inputs">
     <rect class="node" x="238" y="91" width="238" height="58" rx="4"/>
     <rect class="node" x="508" y="91" width="238" height="58" rx="4"/>

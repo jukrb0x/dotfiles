@@ -1,6 +1,8 @@
-# dotfiles
+<h1>
+    <samp>dotfiles<sup><code>chezmoi</code></sup></samp>
+</h1>
 
-I use one [chezmoi](https://www.chezmoi.io/) repo to carry my taste across macOS,
+I use one [chezmoi](https://www.chezmoi.io/) repo to carry *my taste* across macOS,
 Linux, WSL, and Windows. That means the colors and fonts, the way I arrange
 terminal panes, and how I move between the shell, file manager, and editor.
 
