@@ -16,6 +16,6 @@ if ! command -v brew >/dev/null 2>&1; then
 fi
 
 for brewfile in "${brewfiles[@]}"; do
-  brew bundle check --file="$brewfile" || brew bundle install --file="$brewfile"
+  brew bundle check --file="$brewfile" --no-upgrade || brew bundle install --file="$brewfile" --no-upgrade
 done
 {{- end }}

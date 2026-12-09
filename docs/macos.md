@@ -87,12 +87,16 @@ Required macOS packages live in:
 - `packages/Brewfile.required`
 - `packages/Brewfile.macos.required`
 
-During `chezmoi apply`, the macOS chezmoi onchange script checks that required
-Homebrew packages are present and runs:
+The required package hook runs on the first `chezmoi apply` and after changes
+to either required Brewfile or the hook itself. It uses `--no-upgrade` to skip
+routine upgrades. Homebrew may still update dependencies when installing a
+missing package.
+
+To install required packages manually, run these commands from the checkout:
 
 ```shell
-brew bundle install --file=packages/Brewfile.required
-brew bundle install --file=packages/Brewfile.macos.required
+brew bundle install --file=packages/Brewfile.required --no-upgrade
+brew bundle install --file=packages/Brewfile.macos.required --no-upgrade
 ```
 
 This required layer is for tools the managed dotfiles need in order to work.

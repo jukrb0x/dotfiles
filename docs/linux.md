@@ -76,12 +76,16 @@ Required Linux packages live in:
 - `packages/Brewfile.required`
 - `packages/Brewfile.linux.required`
 
-During `chezmoi apply`, the Linux chezmoi onchange script checks that Homebrew
-is present and runs:
+The required package hook runs on the first `chezmoi apply` and after changes
+to either required Brewfile or the hook itself. It uses `--no-upgrade` to skip
+routine upgrades. Homebrew may still update dependencies when installing a
+missing package.
+
+To install required packages manually, run these commands from the checkout:
 
 ```shell
-brew bundle --file=packages/Brewfile.required install
-brew bundle --file=packages/Brewfile.linux.required install
+brew bundle --file=packages/Brewfile.required install --no-upgrade
+brew bundle --file=packages/Brewfile.linux.required install --no-upgrade
 ```
 
 Use `packages/Brewfile.required` for CLI tools shared with macOS when the

@@ -20,6 +20,6 @@ if ! command -v brew >/dev/null 2>&1; then
 fi
 
 for brewfile in "${brewfiles[@]}"; do
-  brew bundle --file="$brewfile" check || brew bundle --file="$brewfile" install
+  brew bundle --file="$brewfile" check --no-upgrade || brew bundle --file="$brewfile" install --no-upgrade
 done
 {{- end }}
