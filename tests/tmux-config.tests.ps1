@@ -48,7 +48,7 @@ function Render-SourceTemplate {
     Assert-True (Test-Path -LiteralPath $path) "Expected source template does not exist: $RelativePath"
 
     $override = @{ chezmoi = @{ os = $OperatingSystem } } | ConvertTo-Json -Compress
-    $rendered = & chezmoi execute-template --override-data $override -f $path
+    $rendered = & chezmoi --source $sourceRoot execute-template --override-data $override -f $path
     if ($LASTEXITCODE -ne 0) {
         throw "chezmoi failed to render $RelativePath for $OperatingSystem."
     }

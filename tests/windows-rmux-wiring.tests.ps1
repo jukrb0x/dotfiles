@@ -39,7 +39,7 @@ Assert-Contains $wrapper 'RmuxInstaller.psm1' "The wrapper must use the tested i
 Assert-True (-not $wrapper.Contains('releases/latest')) "The wrapper must never resolve a rolling latest release."
 
 $windowsDoc = Get-Content -Raw (Join-Path $repoRoot "docs\windows.md")
-Assert-Contains $windowsDoc 'v0.10.0-jukrb0x.1' "Windows documentation must name the current immutable fork pin."
+Assert-Contains $windowsDoc '(../packages/windows-rmux.psd1)' "Windows documentation must link to the RMUX release manifest."
 Assert-Contains $windowsDoc 'gh auth login' "Windows documentation must explain authenticated fallback setup."
 Assert-Contains $windowsDoc 'close RMUX' "Windows documentation must explain locked-binary updates."
 

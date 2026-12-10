@@ -201,10 +201,9 @@ The optional WinGet apps manifest uses PowerShell data syntax:
 
 ## Personal RMUX build
 
-RMUX is not installed from Winget. `chezmoi apply` installs the immutable
-`jukrb0x/rmux` Release pinned in `packages/windows-rmux.psd1`; the current pin is
-`v0.10.0-jukrb0x.1`. The manifest records the archive, Git commit, and all three
-Windows executable hashes, plus both signed Microsoft ConPTY runtime hashes.
+`chezmoi apply` installs the [pinned `jukrb0x/rmux` release](../packages/windows-rmux.psd1).
+The manifest records the release archive, Git commit, hashes for the three
+Windows executables, and hashes for the two signed Microsoft ConPTY files.
 
 The installer first tries the public GitHub Release URL. If GitHub rejects or
 rate-limits the anonymous request, an installed and authenticated GitHub CLI is
@@ -221,10 +220,11 @@ partially replaced package.
 
 To update locally, save work and exit all RMUX sessions. From PowerShell outside
 RMUX, run `chezmoi update` to pull the configuration and apply its pinned build;
-if the checkout is already current, run `chezmoi apply`. Confirm `rmux -V` shows
-`rmux 0.10.0`, then launch a new session. A 0.9 daemon cannot use the 0.10 client;
-reloading the configuration alone does not update the running daemon. Pulling
-the RMUX source repository does not rebuild or install the managed binaries.
+if the checkout is already current, run `chezmoi apply`. Run `rmux -V` and
+compare the version with the manifest before launching a new session. A 0.9
+daemon cannot use the 0.10 client. Restart RMUX to load the new daemon.
+Use the chezmoi checkout for this update. It installs the release binaries
+pinned in the manifest.
 
 The managed bindings keep these behaviors distinct:
 

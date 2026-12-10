@@ -1,0 +1,67 @@
+name: Dotfiles checks
+
+on:
+  pull_request:
+    paths:
+      - 'home/**'
+      - 'bootstrap/**'
+      - 'packages/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'docs/windows.md'
+      - '.chezmoiroot'
+      - '.chezmoiversion'
+      - '.github/workflows/dotfiles-checks.yml'
+  push:
+    paths:
+      - 'home/**'
+      - 'bootstrap/**'
+      - 'packages/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'docs/windows.md'
+      - '.chezmoiroot'
+      - '.chezmoiversion'
+      - '.github/workflows/dotfiles-checks.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  powershell:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Set up chezmoi
+        shell: pwsh
+        run: |
+          $version = '2.73.1'
+          $archive = Join-Path $env:RUNNER_TEMP 'chezmoi.zip'
+          $bin = Join-Path $env:RUNNER_TEMP 'chezmoi'
+          $asset = "chezmoi_${version}_windows_amd64.zip"
+          Invoke-WebRequest "https://github.com/twpayne/chezmoi/releases/download/v$version/$asset" -OutFile $archive
+          $expected = '29c48a8d403f590cfacf16fbf9db3c2dc0a8ebe8b744db64bac6057c0266c65d'
+          if ((Get-FileHash $archive -Algorithm SHA256).Hash -ne $expected) {
+              throw 'chezmoi archive checksum mismatch.'
+          }
+          Expand-Archive $archive -DestinationPath $bin
+          Add-Content -Path $env:GITHUB_PATH -Value $bin
+      - name: Run configuration and installer checks
+        shell: pwsh
+        run: |
+          foreach ($script in Get-ChildItem tests -Filter '*.tests.ps1' | Sort-Object Name) {
+              Write-Output "Running $($script.Name)"
+              & pwsh -NoProfile -File $script.FullName
+              if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+
+  brew:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: brew install chezmoi
+      - run: python3 tests/brew-required.tests.py

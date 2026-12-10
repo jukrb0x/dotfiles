@@ -1,5 +1,9 @@
 # Platform matrix
 
+Use this reference to compare the configurations shared across platforms and
+the ones specific to each platform. Run `chezmoi managed` for the full list of
+paths managed on your machine.
+
 ## Shared
 
 - `~/.gitconfig`, with OS-specific rendering and local includes for private data
@@ -8,7 +12,7 @@
 - `~/.ideavimrc`
 - `~/.config/nvim/init.lua`
 - `~/.config/lvim/config.lua`
-- `~/.config/yazi/**` (Windows additionally needs `YAZI_CONFIG_HOME`; see `docs/windows.md`)
+- `~/.config/yazi/**` (Windows sets [`YAZI_CONFIG_HOME`](windows.md#user-environment))
 - `~/.config/nushell/config.nu` and `~/.config/nushell/env.nu`
 
 ## macOS only

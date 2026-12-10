@@ -102,6 +102,8 @@ if ($IsWindows -and (Get-Command rmux -ErrorAction SilentlyContinue) -and (Get-C
         try { & rmux -L $serverName kill-server 2>$null | Out-Null } catch { }
         $env:HOME = $oldHome
     }
+} else {
+    Write-Output "Skipping RMUX runtime check (requires Windows, rmux, and nu)."
 }
 
 Write-Output "rmux configuration tests passed."

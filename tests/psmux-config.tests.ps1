@@ -62,7 +62,7 @@ function Render-SourceTemplate {
     Assert-True (Test-Path -LiteralPath $path) "Expected source template does not exist: $RelativePath"
 
     $override = @{ chezmoi = @{ os = $OperatingSystem } } | ConvertTo-Json -Compress
-    $rendered = & chezmoi execute-template --override-data $override -f $path
+    $rendered = & chezmoi --source $sourceRoot execute-template --override-data $override -f $path
     if ($LASTEXITCODE -ne 0) {
         throw "chezmoi failed to render $RelativePath for $OperatingSystem."
     }
@@ -125,10 +125,35 @@ foreach ($token in @('.tmux.timeFormat', '.tmux.dateFormat', '.tmux.windowStatus
 $windowsIgnore = Render-SourceTemplate ".chezmoiignore.tmpl" "windows"
 Assert-True (-not ($windowsIgnore -split "`n").Contains(".psmux.conf")) "Windows must manage ~/.psmux.conf."
 
-$removeTemplatePath = Join-Path $sourceRoot ".chezmoiremove.tmpl"
-Assert-True (-not (Test-Path -LiteralPath $removeTemplatePath)) "Legacy ~/.psmux/.tmux.conf cleanup must remain a manual user operation."
-Assert-True (-not (Test-Path (Join-Path $sourceRoot "dot_psmux/dot_tmux.conf.tmpl"))) "The old nested compatibility source must remain absent."
-Assert-True (-not (Test-Path (Join-Path $sourceRoot "remove_dot_psmux.conf"))) "The native PSMUX config must not be an explicitly removed target."
+$fixturePath = Join-Path ([IO.Path]::GetTempPath()) "chezmoi-psmux-$([guid]::NewGuid())"
+$fixture = (New-Item -ItemType Directory -Path $fixturePath).FullName
+try {
+    $destination = (New-Item -ItemType Directory -Path (Join-Path $fixture "destination")).FullName
+    $config = Join-Path $fixture "chezmoi.toml"
+    [IO.File]::WriteAllText($config, "")
+    $platform = Join-Path $fixture "platform.json"
+    [IO.File]::WriteAllText($platform, '{"chezmoi":{"os":"windows"}}')
+    $applyArgs = @(
+        "--source", $sourceRoot, "--config", $config, "--destination", $destination,
+        "--cache", (Join-Path $fixture "cache"), "--persistent-state", (Join-Path $fixture "state"),
+        "--override-data-file", $platform, "--refresh-externals=never",
+        "apply", "--exclude", "scripts", "--no-tty"
+    )
+    & chezmoi @applyArgs
+    Assert-True ($LASTEXITCODE -eq 0) "Fresh Windows apply must succeed."
+    Assert-True (Test-Path (Join-Path $destination ".psmux.conf")) "Fresh Windows apply must install the native PSMUX config."
+
+    $legacyDirectory = Join-Path $destination ".psmux"
+    $legacyConfig = Join-Path $legacyDirectory ".tmux.conf"
+    Assert-True (-not (Test-Path $legacyConfig)) "Fresh Windows apply must not install the legacy PSMUX config."
+    New-Item -ItemType Directory -Path $legacyDirectory -Force | Out-Null
+    [IO.File]::WriteAllText($legacyConfig, "# User-owned legacy config")
+    & chezmoi @applyArgs
+    Assert-True ($LASTEXITCODE -eq 0) "Windows apply must succeed with an existing legacy PSMUX config."
+    Assert-True ((Get-Content -Raw -LiteralPath $legacyConfig) -eq "# User-owned legacy config") "Windows apply must leave the legacy PSMUX config alone."
+} finally {
+    Remove-Item -LiteralPath $fixture -Recurse -Force
+}
 
 if ($IsWindows -and (Get-Command psmux -ErrorAction SilentlyContinue) -and (Get-Command nu -ErrorAction SilentlyContinue)) {
     $runtimeId = [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()
@@ -187,6 +212,8 @@ if ($IsWindows -and (Get-Command psmux -ErrorAction SilentlyContinue) -and (Get-
             Remove-Item -LiteralPath $runtimeHome -Recurse -Force
         }
     }
+} else {
+    Write-Output "Skipping PSMUX runtime check (requires Windows, psmux, and nu)."
 }
 
 Write-Output "PSMUX configuration tests passed."
